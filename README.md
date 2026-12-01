@@ -1,38 +1,27 @@
-ï»¿# ARCKHÉ.NCIA ê¢â¬â versêÂ£o canêÂ´nica v3 (comparaêÂ§êÂ£o)
+[![arckhe-inemancia2 — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-inemancia2/)
 
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+# ARCKHÉ AI.NCIA — versão canônica v3 (comparação)
 
+Segunda versão do curso **ARCKHÉ AI.NCIA**, construída para bater **ao pé da letra** com a
+skill `formato-curso-v3` na sua forma atual — feita para **comparar** com a versão de
+referência em [linnoff88-dev/arckhencia](https://github.com/linnoff88-dev/arckhencia).
 
-Segunda versêÂ£o do curso **ARCKHÉ.NCIA**, construêÂ­da para bater **ao pêÂ© da letra** com a
-skill `formato-curso-v3` na sua forma atual ê¢â¬â feita para **comparar** com a versêÂ£o de
-referêÂªncia em [linnoff88-dev/ARCKHÉncia](https://github.com/linnoff88-dev/ARCKHÉncia).
+Mesma estrutura de 3 níveis (Curso → Trilha-índice → Módulo) e mesmo conteúdo (27
+seções em 10 módulos), com os requisitos novos da skill aplicados:
 
-Mesma estrutura de 3 nêÂ­veis (Curso ê¢â â Trilha-êÂ­ndice ê¢â â MêÂ³dulo) e mesmo conteêÂºdo (27
-seêÂ§êÂµes em 10 mêÂ³dulos), com os requisitos novos da skill aplicados:
+- **`.rail-modules`** — mapa "Nesta trilha" na margem de cada módulo (módulos irmãos,
+  atual marcado, link para o índice da trilha).
+- **Wordmark `ARCKHÉ AI`** com `target="_blank" rel="noopener"` → portal externo.
+- **`learn.css` / `learn.js`** na versão mais recente da skill.
 
-- **`.rail-modules`** ê¢â¬â mapa "Nesta trilha" na margem de cada mêÂ³dulo (mêÂ³dulos irmêÂ£os,
-  atual marcado, link para o êÂ­ndice da trilha).
-- **Wordmark `ARCKHÉ AI`** com `target="_blank" rel="noopener"` ê¢â â portal externo.
-- **`learn.css` / `learn.js`** na versêÂ£o mais recente da skill.
+➡️ Abre direto no `index.html` (site estático, sem build).
 
-ê¢Å¾Â¡ê¯Â¸Â Abre direto no `index.html` (site estêÂ¡tico, sem build).
-
-## DiferenêÂ§a vs a 1êÂª versêÂ£o
-| | 1êÂª versêÂ£o (`ARCKHÉncia`) | Esta (`ARCKHÉncia2`) |
+## Diferença vs a 1ª versão
+| | 1ª versão (`arckhencia`) | Esta (`arckhencia2`) |
 |---|---|---|
-| Mapa de mêÂ³dulos na margem | ê¢â¬â | `.rail-modules` em cada aula |
-| Wordmark | `ARCKHÉ AI` | `ARCKHÉ AI` + `target=_blank` |
-| Assets | learn.css/js anteriores | versêÂ£o atual da skill |
+| Mapa de módulos na margem | — | `.rail-modules` em cada aula |
+| Wordmark | `https://linnoff88-dev.github.io/arckhe-inemancia2` | `https://linnoff88-dev.github.io/arckhe-inemancia2` + `target=_blank` |
+| Assets | learn.css/js anteriores | versão atual da skill |
 
-ConteêÂºdo derivado do canal de Telegram ARCKHÉ.NCIA, reescrito como leitura ê¢â¬â nêÂ£o expêÂµe
-nomes de membros. Parte do ecossistema **[ARCKHÉ AI](https://ARCKHÉ AI)**.
-
----
-
-<div align="center">
-  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
-  <p><strong>ARCKHÉ AI</strong></p>
-</div>
+Conteúdo derivado do canal de Telegram ARCKHÉ AI.NCIA, reescrito como leitura — não expõe
+nomes de membros. Parte do ecossistema **[ARCKHÉ AI](https://linnoff88-dev.github.io/arckhe-inemancia2)**.
