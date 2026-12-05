@@ -1,20 +1,35 @@
-<!DOCTYPE html>
-
-<html data-theme="papel" lang="es">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<!-- ===================================================================
-       1) ANTI-FOUC — script BLOQUEANTE, PRIMEIRO no <head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">, ANTES das fontes
-          e do learn.css. Le ARCKHÉ.prefs (global, cross-curso) e aplica
-          data-theme + color-scheme + --measure/--leading/--fontscale +
-          data-font/--font-disp/--font-body ANTES do primeiro paint.
-          try/catch total => default papel no erro (preserva a marca ARCKHÉ).
-       =================================================================== -->
-<script>
-  (function () {
+<!DOCTYPE html> <html data-theme="papel" lang="es"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="utf-8"> <meta content="width=device-width,initial-scale=1" name="viewport"> <script> (function () {
     try {
       var html = document.documentElement;
       var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66, leading: 1.66 };
@@ -74,11 +89,7 @@
         document.documentElement.style.colorScheme = 'light';
       } catch (e) {}
     }
-  })();
-  </script>
-<meta content="ARCKHÉ-ncia" name="ARCKHÉ-course"/>
-<script data-ARCKHÉ-manifest="" type="application/json">
-{
+  })(); </script> <meta content="ARCKHÉ-ncia" name="ARCKHÉ-course"> <script data-arckhé-manifest="" type="application/json"> {
   "course": "ARCKHÉ-ncia",
   "tracks": [
     {
@@ -178,157 +189,4 @@
       ]
     }
   ]
-}
-  </script>
-<title>Recorrido 2 — Percepción y Autoconocimiento | ARCKHÉ.NCIA</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"/>
-<link href="../assets/learn.css" rel="stylesheet"/>
-<link href="https://linnoff88-dev.github.io/arckhe-ncia2/t2.html" hreflang="pt-BR" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ncia2/en/t2.html" hreflang="en" rel="alternate"/><link href="https://linnoff88-dev.github.io/arckhe-ncia2/es/t2.html" hreflang="es" rel="alternate"/>  <meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-</style>
-</head>
-<body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(226,162,59,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../t2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../en/t2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="t2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6C67BD">ES</a></div>
-<a class="skip" href="#reading">Saltar al contenido</a>
-<div class="reader-bar">
-<div class="reader-inner">
-<a class="wordmark" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a>
-<div class="reader-controls" data-ARCKHÉ-appearance="">
-<span class="rc-read"><span data-ARCKHÉ-meter="trilha:2"><span data-ARCKHÉ-meter-frac=""><strong>0</strong> de 5</span></span> leídas</span>
-<div aria-label="Tema de lectura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-ARCKHÉ-set-theme="papel" type="button">Papel</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-theme="sepia" type="button">Sepia</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-theme="escuro" type="button">Oscuro</button>
-</div>
-<div aria-label="Fuente de lectura" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-ARCKHÉ-set-font="serif" type="button">Serif</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-font="sans" type="button">Sans</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-font="hyperlegible" title="Atkinson Hyperlegible" type="button">Aa↹</button>
-</div>
-<div aria-label="Tamaño del texto" class="rc-group" role="group">
-<button aria-pressed="true" class="rc-btn" data-ARCKHÉ-set-fontscale="100" type="button">A</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-fontscale="112" type="button">A+</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-fontscale="125" type="button">A++</button>
-</div>
-<div aria-label="Ancho de línea" class="rc-group" role="group">
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-linewidth="62" type="button">Estrecho</button>
-<button aria-pressed="true" class="rc-btn" data-ARCKHÉ-set-linewidth="66" type="button">Medio</button>
-<button aria-pressed="false" class="rc-btn" data-ARCKHÉ-set-linewidth="70" type="button">Amplio</button>
-</div>
-</div>
-</div>
-</div>
-<header class="masthead">
-<nav aria-label="Dónde estás" class="wayfind">
-<span><a href="index.html" style="text-decoration:none">ARCKHÉ.NCIA</a></span><span class="sep">·</span>
-<span>Recorrido <b>2</b></span><span class="sep">·</span>
-<span>2 módulos · 5 secciones</span><span class="sep">·</span>
-<button data-ARCKHÉ-journey-open="" type="button">Mi recorrido <span class="ARCKHÉ-journey-badge" data-count="0" data-ARCKHÉ-journey-badge="">0</span></button>
-</nav>
-<nav aria-label="Rutas del curso" class="course-nav" data-course-nav="">
-<a class="cn-home" href="index.html">Inicio</a>
-<span class="cn-sep">·</span>
-<a href="t1.html"><b>1</b> Atención</a>
-<a aria-current="page" class="active" href="t2.html"><b>2</b> Percepción</a>
-<a href="t3.html"><b>3</b> Hábitos</a>
-<a href="t4.html"><b>4</b> Habilidades</a>
-<a href="t5.html"><b>5</b> Persuasión</a>
-<a href="t6.html"><b>6</b> Recursos</a>
-</nav>
-</header>
-<main class="spread"><div class="leaf">
-<article class="reading" id="reading">
-<p class="kicker">Recorrido 2 · ARCKHÉ.NCIA</p>
-<h1 class="module">Percepción y autoconocimiento</h1>
-<p class="deck">La realidad que percibes es una interpretación, no un hecho. Cómo engaña la autopercepción y cómo nace el valor en la mirada de quien observa.</p>
-<p class="read-meta"><span class="here">Índice de la ruta</span><span>2 módulos</span><span>5 secciones</span></p>
-<section aria-label="Módulos de la ruta">
-<div class="curriculo" style="margin-top:0">
-<article class="idx-mod">
-<p class="idx-head"><span class="idx-num">Módulo 2-1</span><a class="idx-title" href="t2-1.html">Percepción y valor</a></p>
-<p class="idx-why">La percepción como interpretación, no como hecho: cómo te ves, cómo nace el valor en la mirada y los moldes que heredamos.</p>
-<ol aria-label="Secciones del módulo 2-1" class="idx-secs"><li><a href="t2-1.html#topico-1">Cómo engaña la autopercepción</a></li><li><a href="t2-1.html#topico-2">Percepción y el valor que crea</a></li><li><a href="t2-1.html#topico-3">Arquetipos: los moldes del comportamiento</a></li></ol>
-<p class="idx-foot"><span>3 secciones</span><span class="idx-dot">·</span><a class="idx-open" href="t2-1.html">Abrir el módulo →</a></p>
-</article>
-<article class="idx-mod">
-<p class="idx-head"><span class="idx-num">Módulo 2-2</span><a class="idx-title" href="t2-2.html">Cómo aprendemos</a></p>
-<p class="idx-why">Por qué el aprendizaje se fija en unas personas y se les escapa a otras: teorías y modelos para entender a cada persona.</p>
-<ol aria-label="Secciones del módulo 2-2" class="idx-secs"><li><a href="t2-2.html#topico-1">Cómo se consolida el aprendizaje</a></li><li><a href="t2-2.html#topico-2">Modelos para entender a cada persona</a></li></ol>
-<p class="idx-foot"><span>2 secciones</span><span class="idx-dot">·</span><a class="idx-open" href="t2-2.html">Abrir el módulo →</a></p>
-</article>
-</div>
-</section>
-<section aria-label="Autocomprobación" class="check">
-<h2>Antes de seguir: cuatro comprobaciones rápidas</h2>
-<p class="intro">Sin calificación ni marcador. Responde de memoria y luego revela la respuesta para comparar.</p>
-<details class="q-item">
-<summary><span class="qn">01</span><span>¿Por qué quien empieza se siente más seguro que quien tiene experiencia?</span><span class="reveal">Revelar</span></summary>
-<div class="ans"><p>Es el efecto Dunning-Kruger: la misma falta de conocimiento que lleva a equivocarse impide
-              <em>percibir</em> el error. Solo quien profundiza en el tema ve la complejidad y, por eso, se vuelve
-              más cauteloso. La metacognición es lo que corrige la interpretación en ambos extremos.</p></div>
-</details>
-<details class="q-item">
-<summary><span class="qn">02</span><span>¿Por qué dos productos idénticos pueden tener valores diferentes?</span><span class="reveal">Revelar</span></summary>
-<div class="ans"><p>Porque el valor percibido no depende solo del objeto, sino del contexto y del
-              encuadre. El entorno, el empaque y la historia cambian cómo la persona se <em>siente</em> al recibir —e incluso a cómo parece funcionar el producto (auto lavado, analgésico de marca).</p></div>
-</details>
-<details class="q-item">
-<summary><span class="qn">03</span><span>¿Qué actividad fija más el aprendizaje, según Glasser?</span><span class="reveal">Revelar</span></summary>
-<div class="ans"><p>Enseñar a los demás (~95%), en la cima de la pirámide. Leer está en la base (~10%). Cuanto
-              más activo sea tu papel —discutir, practicar, enseñar— más retienes.</p></div>
-</details>
-<details class="q-item">
-<summary><span class="qn">04</span><span>¿Para qué sirve conocer el Eneagrama, MBTI y DISC?</span><span class="reveal">Revelar</span></summary>
-<div class="ans"><p>Para identificar la motivación o el estilo de toma de decisiones de cada persona y adaptar el
-              mensaje a lo que valora, sin cambiar el contenido, solo la forma de presentarlo. Es percepción
-              aplicada a la comunicación.</p></div>
-</details>
-</section>
-<section aria-label="Mi recorrido" class="journey">
-<div class="journey-top"><h2><span class="ico">❧</span> Mi recorrido</h2><button class="journey-cta" data-ARCKHÉ-journey-open="" type="button">Abrir el cuaderno →</button></div>
-<div class="journey-body">
-<div class="jstat"><div class="k">En esta ruta</div><div class="v" data-ARCKHÉ-meter="trilha:2"><span data-ARCKHÉ-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">temas</span><div class="progress-line"><span class="progress-line__fill" data-ARCKHÉ-meter-fill=""></span></div></div></div>
-<div class="jstat"><div class="k">En el curso</div><div class="v" data-ARCKHÉ-meter="curso"><span data-ARCKHÉ-meter-frac=""><strong>0</strong> de 27</span> <span class="nm">recorrido</span><div class="progress-line"><span class="progress-line__fill" data-ARCKHÉ-meter-fill=""></span></div></div></div>
-</div>
-</section>
-<div class="nextup"><div class="txt"><div class="k">Continuar</div><div class="t">Ruta 3 — Hábitos, Motivación y Determinación</div></div><a class="go" href="t3.html">Siguiente →</a></div>
-</article>
-<aside aria-label="Margen" class="margin-rail">
-<aside class="sidenote" data-kind="definicao"><div class="tag">Cómo leer</div> Esta es la página índice de <b>Recorrido 2</b>: enumera los <b>módulos</b>. Haz clic en un módulo para abrir la lectura completa.</aside>
-<aside class="sidenote" data-kind="fonte"><div class="tag">Origen</div> Contenido del canal de Telegram ARCKHÉ.NCIA, reescrito como lectura. <div class="src-line">t.me/c/2414677686</div></aside>
-</aside>
-</div></main>
-<footer class="colophon"><span>ARCKHÉ AI · Cuaderno del alumno</span><span class="pg">Recorrido 2 — índice</span><span>Compuesto en Spectral &amp; Source Serif 4</span></footer>
-<script src="../assets/learn.js"></script>
-<script>
-    if (window.ARCKHÉ && typeof window.ARCKHÉ.init === "function") { window.ARCKHÉ.init(); }
-  </script>
-</body>
-</html>
+} </script> <title>Recorrido 2 — Percepción y Autoconocimiento | ARCKHÉ.NCIA</title> <link href="https://fonts.googleapis.com" rel="preconnect"> <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"> <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet"> <link href="../assets/learn.css" rel="stylesheet"> <link href="https://linnoff88-dev.github.io/arckhe-ncia2/t2.html" hreflang="pt-BR" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ncia2/en/t2.html" hreflang="en" rel="alternate"><link href="https://linnoff88-dev.github.io/arckhe-ncia2/es/t2.html" hreflang="es" rel="alternate"> <meta name="viewport" content="width=device-width,initial-scale=1"> <style>@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}</style> </head> <body><div class="ARCKHÉ-lang" style="position:fixed;right:14px;bottom:14px;z-index:9999;display:flex;gap:2px;padding:4px;border-radius:10px;background:rgba(12,12,16,.82);border:1px solid rgba(108,103,189,.45);font:600 12px/1 Sora,Inter,system-ui,sans-serif;backdrop-filter:blur(8px)" translate="no"><a href="../t2.html" hreflang="pt-BR" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">PT</a><a href="../en/t2.html" hreflang="en" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#e8e6e0">EN</a><a href="t2.html" hreflang="es" style="padding:6px 8px;border-radius:7px;text-decoration:none;color:#0a0a14;background:#6c67bd">ES</a></div> <a class="skip" href="#reading">Saltar al contenido</a> <div class="reader-bar"> <div class="reader-inner"> <a class="wordmark" href="https://linnoff88-dev.github.io/arckhe-ai/" rel="noopener" target="_blank">ARCKHÉ<span class="dot">.</span><span class="club">CLUB</span></a> <div class="reader-controls" data-arckhé-appearance=""> <span class="rc-read"><span data-arckhé-meter="trilha:2"><span data-arckhé-meter-frac=""><strong>0</strong> de 5</span></span> leídas</span> <div aria-label="Tema de lectura" class="rc-group" role="group"> <button aria-pressed="true" class="rc-btn" data-arckhé-set-theme="papel" type="button">Papel</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-theme="sepia" type="button">Sepia</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-theme="escuro" type="button">Oscuro</button> </div> <div aria-label="Fuente de lectura" class="rc-group" role="group"> <button aria-pressed="true" class="rc-btn" data-arckhé-set-font="serif" type="button">Serif</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-font="sans" type="button">Sans</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-font="hyperlegible" title="Atkinson Hyperlegible" type="button">Aa↹</button> </div> <div aria-label="Tamaño del texto" class="rc-group" role="group"> <button aria-pressed="true" class="rc-btn" data-arckhé-set-fontscale="100" type="button">A</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-fontscale="112" type="button">A+</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-fontscale="125" type="button">A++</button> </div> <div aria-label="Ancho de línea" class="rc-group" role="group"> <button aria-pressed="false" class="rc-btn" data-arckhé-set-linewidth="62" type="button">Estrecho</button> <button aria-pressed="true" class="rc-btn" data-arckhé-set-linewidth="66" type="button">Medio</button> <button aria-pressed="false" class="rc-btn" data-arckhé-set-linewidth="70" type="button">Amplio</button> </div> </div> </div> </div> <header class="masthead"> <nav aria-label="Dónde estás" class="wayfind"> <span><a href="index.html" style="text-decoration:none">ARCKHÉ.NCIA</a></span><span class="sep">·</span> <span>Recorrido <b>2</b></span><span class="sep">·</span> <span>2 módulos · 5 secciones</span><span class="sep">·</span> <button data-arckhé-journey-open="" type="button">Mi recorrido <span class="ARCKHÉ-journey-badge" data-count="0" data-arckhé-journey-badge="">0</span></button> </nav> <nav aria-label="Rutas del curso" class="course-nav" data-course-nav=""> <a class="cn-home" href="index.html">Inicio</a> <span class="cn-sep">·</span> <a href="t1.html"><b>1</b> Atención</a> <a aria-current="page" class="active" href="t2.html"><b>2</b> Percepción</a> <a href="t3.html"><b>3</b> Hábitos</a> <a href="t4.html"><b>4</b> Habilidades</a> <a href="t5.html"><b>5</b> Persuasión</a> <a href="t6.html"><b>6</b> Recursos</a> </nav> </header> <main class="spread"><div class="leaf"> <article class="reading" id="reading"> <p class="kicker">Recorrido 2 · ARCKHÉ.NCIA</p> <h1 class="module">Percepción y autoconocimiento</h1> <p class="deck">La realidad que percibes es una interpretación, no un hecho. Cómo engaña la autopercepción y cómo nace el valor en la mirada de quien observa.</p> <p class="read-meta"><span class="here">Índice de la ruta</span><span>2 módulos</span><span>5 secciones</span></p> <section aria-label="Módulos de la ruta"> <div class="curriculo" style="margin-top:0"> <article class="idx-mod"> <p class="idx-head"><span class="idx-num">Módulo 2-1</span><a class="idx-title" href="t2-1.html">Percepción y valor</a></p> <p class="idx-why">La percepción como interpretación, no como hecho: cómo te ves, cómo nace el valor en la mirada y los moldes que heredamos.</p> <ol aria-label="Secciones del módulo 2-1" class="idx-secs"><li><a href="t2-1.html#topico-1">Cómo engaña la autopercepción</a></li><li><a href="t2-1.html#topico-2">Percepción y el valor que crea</a></li><li><a href="t2-1.html#topico-3">Arquetipos: los moldes del comportamiento</a></li></ol> <p class="idx-foot"><span>3 secciones</span><span class="idx-dot">·</span><a class="idx-open" href="t2-1.html">Abrir el módulo →</a></p> </article> <article class="idx-mod"> <p class="idx-head"><span class="idx-num">Módulo 2-2</span><a class="idx-title" href="t2-2.html">Cómo aprendemos</a></p> <p class="idx-why">Por qué el aprendizaje se fija en unas personas y se les escapa a otras: teorías y modelos para entender a cada persona.</p> <ol aria-label="Secciones del módulo 2-2" class="idx-secs"><li><a href="t2-2.html#topico-1">Cómo se consolida el aprendizaje</a></li><li><a href="t2-2.html#topico-2">Modelos para entender a cada persona</a></li></ol> <p class="idx-foot"><span>2 secciones</span><span class="idx-dot">·</span><a class="idx-open" href="t2-2.html">Abrir el módulo →</a></p> </article> </div> </section> <section aria-label="Autocomprobación" class="check"> <h2>Antes de seguir: cuatro comprobaciones rápidas</h2> <p class="intro">Sin calificación ni marcador. Responde de memoria y luego revela la respuesta para comparar.</p> <details class="q-item"> <summary><span class="qn">01</span><span>¿Por qué quien empieza se siente más seguro que quien tiene experiencia?</span><span class="reveal">Revelar</span></summary> <div class="ans"><p>Es el efecto Dunning-Kruger: la misma falta de conocimiento que lleva a equivocarse impide <em>percibir</em> el error. Solo quien profundiza en el tema ve la complejidad y, por eso, se vuelve más cauteloso. La metacognición es lo que corrige la interpretación en ambos extremos.</p></div> </details> <details class="q-item"> <summary><span class="qn">02</span><span>¿Por qué dos productos idénticos pueden tener valores diferentes?</span><span class="reveal">Revelar</span></summary> <div class="ans"><p>Porque el valor percibido no depende solo del objeto, sino del contexto y del encuadre. El entorno, el empaque y la historia cambian cómo la persona se <em>siente</em> al recibir —e incluso a cómo parece funcionar el producto (auto lavado, analgésico de marca).</p></div> </details> <details class="q-item"> <summary><span class="qn">03</span><span>¿Qué actividad fija más el aprendizaje, según Glasser?</span><span class="reveal">Revelar</span></summary> <div class="ans"><p>Enseñar a los demás (~95%), en la cima de la pirámide. Leer está en la base (~10%). Cuanto más activo sea tu papel —discutir, practicar, enseñar— más retienes.</p></div> </details> <details class="q-item"> <summary><span class="qn">04</span><span>¿Para qué sirve conocer el Eneagrama, MBTI y DISC?</span><span class="reveal">Revelar</span></summary> <div class="ans"><p>Para identificar la motivación o el estilo de toma de decisiones de cada persona y adaptar el mensaje a lo que valora, sin cambiar el contenido, solo la forma de presentarlo. Es percepción aplicada a la comunicación.</p></div> </details> </section> <section aria-label="Mi recorrido" class="journey"> <div class="journey-top"><h2><span class="ico">❧</span> Mi recorrido</h2><button class="journey-cta" data-arckhé-journey-open="" type="button">Abrir el cuaderno →</button></div> <div class="journey-body"> <div class="jstat"><div class="k">En esta ruta</div><div class="v" data-arckhé-meter="trilha:2"><span data-arckhé-meter-frac=""><strong>0</strong> de 5</span> <span class="nm">temas</span><div class="progress-line"><span class="progress-line__fill" data-arckhé-meter-fill=""></span></div></div></div> <div class="jstat"><div class="k">En el curso</div><div class="v" data-arckhé-meter="curso"><span data-arckhé-meter-frac=""><strong>0</strong> de 27</span> <span class="nm">recorrido</span><div class="progress-line"><span class="progress-line__fill" data-arckhé-meter-fill=""></span></div></div></div> </div> </section> <div class="nextup"><div class="txt"><div class="k">Continuar</div><div class="t">Ruta 3 — Hábitos, Motivación y Determinación</div></div><a class="go" href="t3.html">Siguiente →</a></div> </article> <aside aria-label="Margen" class="margin-rail"> <aside class="sidenote" data-kind="definicao"><div class="tag">Cómo leer</div> Esta es la página índice de <b>Recorrido 2</b>: enumera los <b>módulos</b>. Haz clic en un módulo para abrir la lectura completa.</aside> <aside class="sidenote" data-kind="fonte"><div class="tag">Origen</div> Contenido del canal de Telegram ARCKHÉ.NCIA, reescrito como lectura. <div class="src-line">t.me/c/2414677686</div></aside> </aside> </div></main> <footer class="colophon"><span>Arckhé · Cuaderno del alumno</span><span class="pg">Recorrido 2 — índice</span><span>Compuesto en Spectral &amp; Source Serif 4</span></footer> <script src="../assets/learn.js"></script> <script> if (window.ARCKHÉ && typeof window.ARCKHÉ.init === "function") { window.ARCKHÉ.init(); } </script> </body> </html> 
